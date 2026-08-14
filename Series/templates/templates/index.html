@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTrend | {{ active_page|capitalize }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #0b0e11; color: #eaecef; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background-color: #181a20 !important; border-bottom: 1px solid #2b2f36; padding: 1rem; }
+        .nav-link { color: #848e9c !important; font-weight: 500; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #f0b90b !important; }
+        .nav-link.active { border-bottom: 2px solid #f0b90b; }
+        .card { background-color: #1e2329; border: 1px solid #2b2f36; color: white; border-radius: 12px; }
+        .price-up { color: #0ecb81; }
+        .price-down { color: #f6465d; }
+        .footer { padding: 2rem 0; text-align: center; font-size: 0.9rem; color: #848e9c; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="/">
+                <i class="bi bi-currency-bitcoin text-warning"></i> CRYPTO<span class="text-warning">TREND</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase">
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="/home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'bitcoin' %}active{% endif %}" href="/bitcoin">Bitcoin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'market' %}active{% endif %}" href="/market">Market</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'analysis' %}active{% endif %}" href="/analysis">Analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'stats' %}active{% endif %}" href="/stats">Stats</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        
+        {% if active_page == 'home' or active_page == 'bitcoin' %}
+        <div class="row align-items-center mb-5">
+            <div class="col-md-7">
+                <h1 class="display-4 fw-bold">Bitcoin <span class="text-warning">Market Tracker</span></h1>
+                <p class="lead text-secondary">Real-time data insights powered by VADER Sentiment Analysis and Live Market Indices.</p>
+                <div class="mt-4">
+                    <h2 class="{% if change > 0 %}price-up{% else %}price-down{% endif %}">
+                        ${{ price }} <small class="fs-6">({{ change }}%)</small>
+                    </h2>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card p-4 text-center">
+                    <h5>Market Sentiment</h5>
+                    <h1 class="display-3 text-warning">{{ status }}</h1>
+                    <p>Aggregated Score: {{ avg }}</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if active_page == 'market' %}
+        <h2 class="mb-4"><i class="bi bi-globe-central-south-asia text-info"></i> Indian Market & Top Stories</h2>
+        <div class="row">
+            {% for item in news %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ item.source }}</span>
+                        <h5 class="card-title">{{ item.title }}</h5>
+                        <p class="text-muted small">Published: {{ item.published }}</p>
+                        <a href="{{ item.link }}" target="_blank" class="btn btn-outline-warning btn-sm">Read on {{ item.source }}</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if active_page == 'analysis' %}
+        <h2 class="mb-4"><i class="bi bi-graph-up-arrow text-success"></i> Technical Analysis Chart</h2>
+        <div class="card p-2" style="height: 600px;">
+            <div class="tradingview-widget-container" style="height:100%;width:100%">
+                <div id="tradingview_chart" style="height:100%;width:100%"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+                <script type="text/javascript">
+                new TradingView.widget({
+                    "autosize": true,
+                    "symbol": "BINANCE:BTCUSDT",
+                    "interval": "D",
+                    "timezone": "Asia/Kolkata",
+                    "theme": "dark",
+                    "style": "1",
+                    "locale": "en",
+                    "toolbar_bg": "#f1f3f6",
+                    "enable_publishing": false,
+                    "allow_symbol_change": true,
+                    "container_id": "tradingview_chart"
+                });
+                </script>
+            </div>
+            </div>
+        {% endif %}
+
+        {% if active_page == 'stats' %}
+        <h2 class="mb-4">Global Market Statistics</h2>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card p-4 text-center">
+                    <h6>Total Market Cap</h6>
+                    <h3 class="text-info">$2.4T</h3>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-4 text-center">
+                    <h6>24h Volume</h6>
+                    <h3 class="text-info">$84B</h3>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-4 text-center">
+                    <h6>BTC Dominance</h6>
+                    <h3 class="text-info">52.4%</h3>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 CryptoTrend | Built for Data Science Analysis</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

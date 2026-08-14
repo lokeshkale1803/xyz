@@ -1,0 +1,68 @@
+scope variable in python
+
+-local
+-global
+-non
+
+
+
+local space 
+global funct
+ can be access in global and local as well
+
+
+ ############## for ex
+ 
+ 1=10          # this is global variale can be used in global and local as well
+
+ 
+ def func1(func):
+    print("this is a function :") 
+    #func() 
+    
+    def wrapper_function():
+        print("this is wrapper function :")
+        func()
+        
+    wrapper_function() # we have to call both function to get the output
+    
+def func2():
+    print("this is another function :")
+    x=10
+                            ## this is a local variable 
+    print(x)
+
+func1(func2) # func2 is passed as an argument to function
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+####### basic theory ######
+
+4 pillar of python
+
+abstraction
+    the abstraction means hiding the complex details from the user 
+        for ex a car has multiple thing behind the gear 
+
+encapsulation
+    encapsulation means bundle after joing all the components only the car gonna work as 
+    wire and gearbox
+
+
+inheritance
+    inheritance means accuring the property of one class into another class
+        for ex child accurre property of parents
+
+polymorphism
+    poly means many and morphi means his means objects of different classes can respond to the same "message" (method call) in their own specific way.
