@@ -1033,7 +1033,7 @@ x=10 #global variable
 def func():
     global x
     z=100
-    print(f"Value of x inside the function :{x}")
+    print(f"Value of x inside the :{x}")
     x=x+10
     print(f"after updating x inside the function :{x}")
     print(f"Value of z inside the function :{z}")
